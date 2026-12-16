@@ -1,0 +1,608 @@
+{
+  "genres": [
+    { "id": "ai-ml", "name": "AI & Machine Learning" },
+    { "id": "nlp", "name": "NLP" },
+    { "id": "optimisation", "name": "Optimisation & Search" },
+    { "id": "agents", "name": "Agents" },
+    { "id": "full-stack", "name": "Full-Stack" },
+    { "id": "mobile", "name": "Mobile" },
+    { "id": "systems", "name": "Systems & Security" },
+    { "id": "web-design", "name": "Web & Design" }
+  ],
+  "projects": [
+    {
+      "id": "hse-multi-agent-manager",
+      "featured": true,
+      "label": "Team hackathon project",
+      "title": "HSE Multi-Agent Manager",
+      "year": 2026,
+      "context": "UCC × CloudCix: AI for Ireland Quest Hackathon",
+      "genres": ["agents", "nlp", "optimisation", "full-stack"],
+      "summary": "AI-assisted patient triage and hospital assignment for Ireland's Health Service Executive. An LLM triages symptoms written in English or Irish, and an OR-Tools model sends each patient to the most suitable Cork hospital.",
+      "problem": "Emergency departments have to triage patients quickly and send each one to a hospital with the right specialty, free beds and a short wait. Some patients describe their symptoms in Irish.",
+      "whatIDid": [
+        "Built the LLM triage step: prompts that return a Manchester Triage level (1–5), the required specialty, the chief complaint and an English translation when symptoms are written in Irish.",
+        "Built a RAG pipeline over a custom clinical and organisational corpus to reduce hallucinations in the agentic chatbot, and fine-tuned models on the CloudCix platform.",
+        "Built the frontend screens: the patient intake chat, the patient and nurse views, and the admin dashboard with live bed tracking.",
+        "Integrated the LLM, the FastAPI backend and the OR-Tools optimiser, and took the project from concept to a working demo with a cross-functional team."
+      ],
+      "stack": ["Python", "FastAPI", "CloudCix LLM", "RAG", "OR-Tools CP-SAT", "SQLite", "JavaScript", "HTML/CSS"],
+      "result": "A working prototype: bilingual triage, CP-SAT assignment across 5 Cork hospitals (distance, wait time weighted by urgency, capacity and specialty constraints), and AI-drafted discharge forms and GP referral letters.",
+      "stats": [
+        { "value": "EN + GA", "label": "bilingual triage" },
+        { "value": "5", "label": "Cork hospitals optimised" },
+        { "value": "1–5", "label": "Manchester Triage levels" }
+      ],
+      "github": "https://github.com/Manavsharma19/HSE-Multi-Agent-Manager"
+    },
+    {
+      "id": "lightning-aco-routing",
+      "label": "MSc thesis",
+      "title": "Metaheuristic Routing for the Bitcoin Lightning Network",
+      "year": 2026,
+      "genres": ["optimisation", "ai-ml", "agents"],
+      "poster": "assets/posters/lightning.png",
+      "summary": "Three Ant Colony Optimisation routers for the Lightning Network's blind-routing problem, tested against Dijkstra-based routing in a simulator built on a real network snapshot.",
+      "problem": "Lightning payments often fail because of the \"blind routing\" problem: nodes must find paths without knowing private channel balances, and current Dijkstra-based routers cannot learn from failed attempts.",
+      "whatIDid": [
+        "Designed an ACO router with a liquidity-aware, distance-guided heuristic and MMAS-bounded pheromone trails.",
+        "Built an ACO-GA hybrid (ACO path discovery refined by a genetic algorithm) and an ACO-Spider synthesis with packet splitting, AIMD congestion control and cross-path retry.",
+        "Built a simulator on a January 2019 network snapshot (1,076 nodes, 2,793 channels) with uniform, bimodal and skewed private balances.",
+        "Evaluated all routers across 9 scenarios with ANOVA, Bonferroni-corrected t-tests, bootstrap confidence intervals, Gini coefficients and a learning curve."
+      ],
+      "stack": ["Python", "NetworkX", "NumPy", "SciPy", "pandas", "Matplotlib"],
+      "result": "ACO improved payment success by 13.9–17.3 percentage points over the Dijkstra baselines (ANOVA F = 40.42, p < 0.000001). ACO-GA with multi-path splitting reached 83.0% on medium payments and 38.5% on large ones.",
+      "github": "https://github.com/Manavsharma19/Lightning-Network-ACO-Routing"
+    },
+    {
+      "id": "computer-vision-deep-learning",
+      "label": "MSc",
+      "title": "Flower Classification with CNNs and Transfer Learning",
+      "year": 2026,
+      "genres": ["ai-ml"],
+      "poster": "assets/posters/computer-vision.png",
+      "summary": "17-class flower classification from just 1,020 training images, built up from a CNN from scratch to fine-tuned VGG16.",
+      "problem": "Classify 17 flower species when there are only 60 training images per class.",
+      "whatIDid": [
+        "Trained a baseline CNN from scratch, then added data augmentation (rotation and shift).",
+        "Built a soft-voting ensemble of 5 CNN learners.",
+        "Used VGG16 as a feature extractor with classical classifiers, then fine-tuned its last convolutional block."
+      ],
+      "stack": ["Python", "TensorFlow/Keras", "VGG16", "scikit-learn", "Jupyter"],
+      "result": "Validation accuracy rose from 65.88% (baseline CNN) to 74.41% with augmentation, 86.18% with VGG16 features and 94.71% with VGG16 fine-tuning.",
+      "github": "https://github.com/Manavsharma19/Computer-Vision-Deep-Learning"
+    },
+    {
+      "id": "neural-networks-image-classification",
+      "label": "MSc",
+      "title": "Neural Networks from Scratch on Fashion-MNIST",
+      "year": 2026,
+      "genres": ["ai-ml"],
+      "poster": "assets/posters/neural-networks.png",
+      "summary": "Classifiers and a denoising autoencoder written with TensorFlow's low-level API: hand-written forward passes, losses and training loops.",
+      "problem": "Compare network depth, optimisers and batch strategies for image classification without relying on Keras layers.",
+      "whatIDid": [
+        "Implemented two fully connected classifiers with manual softmax, loss functions and GradientTape training.",
+        "Compared Adam with plain gradient descent, and full-batch with mini-batch training.",
+        "Built a denoising autoencoder and tested loss functions and bottleneck sizes."
+      ],
+      "stack": ["Python", "TensorFlow (low-level)", "NumPy", "Matplotlib"],
+      "result": "Both networks reached 87.3% test accuracy with Adam. Mini-batch training passed 87% within about 3 epochs and peaked at about 89–90%.",
+      "github": "https://github.com/Manavsharma19/Neural-Networks-Image-Classification"
+    },
+    {
+      "id": "ml-supervised-learning",
+      "label": "MSc",
+      "title": "Bank Customer Churn Prediction",
+      "year": 2025,
+      "genres": ["ai-ml"],
+      "poster": "assets/posters/churn.png",
+      "summary": "A full supervised-learning workflow in scikit-learn: five models, tuning, outlier and feature-selection experiments, and Bayesian optimisation.",
+      "problem": "Predict which bank customers will close their accounts, where churners are the minority class.",
+      "whatIDid": [
+        "Compared logistic regression, decision tree, random forest, SVM and KNN.",
+        "Tuned the two best models with GridSearchCV, optimising F1.",
+        "Tested Isolation Forest outlier removal and ANOVA feature selection, and compared grid search with Bayesian optimisation (Optuna)."
+      ],
+      "stack": ["Python", "scikit-learn", "Optuna", "pandas", "Matplotlib"],
+      "result": "The tuned random forest was the best model (F1 0.623, ROC-AUC 0.859). Outlier removal hurt, because the flagged customers churned at 39.6% against 18.2% for the rest.",
+      "github": "https://github.com/Manavsharma19/ML-supervised-learning"
+    },
+    {
+      "id": "ml-unsupervised-learning",
+      "label": "MSc",
+      "title": "K-Means Clustering from Scratch",
+      "year": 2025,
+      "genres": ["ai-ml"],
+      "poster": "assets/posters/kmeans.png",
+      "summary": "Random-restart K-Means written in NumPy alone, run on 800,000 unlabelled rows, with the elbow method and the Calinski-Harabasz index to choose k.",
+      "problem": "Find a sensible number of clusters in a large unlabelled dataset without any machine-learning libraries.",
+      "whatIDid": [
+        "Implemented K-Means with random restarts and vectorised distance calculations.",
+        "Implemented the Calinski-Harabasz index myself and compared it with the elbow plot for k = 2 to 10."
+      ],
+      "stack": ["Python", "NumPy", "Matplotlib"],
+      "result": "The elbow suggested k = 4, while the CH index peaked at k = 2, a sign that the data has no clearly separated groups.",
+      "github": "https://github.com/Manavsharma19/ML-unsupervised-learning"
+    },
+    {
+      "id": "predictive-data-analytics",
+      "label": "BSc",
+      "title": "Predictive Data Analytics",
+      "genres": ["ai-ml"],
+      "summary": "Income prediction and clustering on a census-style dataset with decision trees, KNN and K-Means.",
+      "problem": "Find patterns in a census-style dataset and predict income from demographic features.",
+      "whatIDid": [
+        "Predicted income from work class and age with a decision tree, using cross-validation to spot overfitting.",
+        "Compared decision tree and KNN classifiers on hours per week, occupation, age and relationship, filling in missing data.",
+        "Clustered the data with K-Means and visualised the clusters against income."
+      ],
+      "stack": ["Python", "scikit-learn", "pandas", "Matplotlib"],
+      "github": "https://github.com/Manavsharma19/Predictive-Data-Analytics"
+    },
+    {
+      "id": "energy-load-optimizer",
+      "label": "BSc",
+      "title": "Building Energy Load Prediction",
+      "genres": ["ai-ml"],
+      "summary": "Polynomial regression that estimates a building's heating and cooling loads from its shape and glazing.",
+      "problem": "Estimate heating and cooling loads from building characteristics such as compactness, surface area, height, orientation and glazing.",
+      "whatIDid": [
+        "Built polynomial regression models and used cross-validation to choose the best polynomial degree.",
+        "Evaluated predictions with the mean absolute difference across folds and visualised the results."
+      ],
+      "stack": ["Python", "NumPy", "scikit-learn", "Matplotlib"],
+      "github": "https://github.com/Manavsharma19/Energy-Load-Optimizer"
+    },
+    {
+      "id": "llm-evaluation-across-cultures",
+      "label": "MSc",
+      "title": "LLM Evaluation Across Cultures",
+      "year": 2026,
+      "genres": ["nlp", "ai-ml"],
+      "summary": "How well does Qwen2.5-7B know everyday life in Spain, South Korea, Algeria and Ethiopia? Evaluated on the BLEnD benchmark with three prompting strategies.",
+      "problem": "LLMs are trained mostly on English data, so their everyday cultural knowledge may be weaker for low-resource languages and cultures.",
+      "whatIDid": [
+        "Ran Qwen2.5-7B-Instruct (4-bit) on 400 multiple-choice and 200 short-answer BLEnD questions across 4 locales.",
+        "Compared baseline, persona and locale-aware prompts.",
+        "Built language-aware answer matching (spaCy, Qalsadi, accent stripping, multilingual embeddings) and an error analysis."
+      ],
+      "stack": ["Python", "Transformers", "PyTorch", "bitsandbytes", "spaCy", "sentence-transformers"],
+      "result": "There was a consistent 24-point gap between Spain and Ethiopia. Persona prompts backfired on short answers because the model switched language: 20 of 50 Korean answers came back in Hangul.",
+      "github": "https://github.com/Manavsharma19/LLM-Evaluation-Across-Cultures"
+    },
+    {
+      "id": "irish-english-speech-translation",
+      "label": "MSc",
+      "title": "Irish → English Speech Translation",
+      "year": 2026,
+      "genres": ["nlp", "ai-ml"],
+      "summary": "A cascaded speech translation pipeline for Irish, a low-resource language: Irish Whisper ASR followed by NLLB-200 translation, on the IWSLT 2026 data.",
+      "problem": "Translate spoken Irish into English text when there is very little training data.",
+      "whatIDid": [
+        "Built a cascade of a Whisper model fine-tuned on Irish and NLLB-200 translation.",
+        "Compared two ASR front ends with the same translation model, scoring BLEU and chrF++ on 1,120 dev utterances.",
+        "Categorised 20 outputs into ASR failures, mistranslations, hallucinations and partly correct outputs."
+      ],
+      "stack": ["Python", "Hugging Face Transformers", "Whisper", "NLLB-200", "SacreBLEU", "librosa"],
+      "result": "The noise-matched ASR model improved chrF++ from 18.93 to 19.64 (BLEU 2.64 to 2.73). ASR errors accounted for about 40% of the failures analysed.",
+      "github": "https://github.com/Manavsharma19/NLP-Irish-english-speech-translation"
+    },
+    {
+      "id": "supply-chain-optimisation",
+      "label": "MSc",
+      "title": "Supply Chain Cost Optimisation",
+      "year": 2026,
+      "genres": ["optimisation"],
+      "summary": "Linear and mixed-integer models of a three-tier supply chain (suppliers → factories → customers) with OR-Tools MathOpt.",
+      "problem": "Decide what to buy from which supplier, where to make each product and how to deliver it, at the lowest total cost.",
+      "whatIDid": [
+        "Modelled per-unit shipping as a linear program (GLOP).",
+        "Modelled fixed route charges as a mixed-integer program (SCIP).",
+        "Added a tiered supplier-rebate model and analysed how the shipping cost structure reshapes the network."
+      ],
+      "stack": ["Python", "OR-Tools MathOpt", "GLOP", "SCIP", "pandas"],
+      "result": "Total cost was £49,315 with per-unit shipping and £32,110 with fixed route charges, which reward consolidating orders onto fewer routes.",
+      "github": "https://github.com/Manavsharma19/Supply-Chain-Optimisation"
+    },
+    {
+      "id": "vehicle-routing-problem",
+      "label": "MSc",
+      "title": "Vehicle Routing Across Ireland",
+      "year": 2026,
+      "genres": ["optimisation"],
+      "summary": "A CP-SAT model that assigns supply trucks and delivery vans across a four-warehouse network in Ireland, then finds each vehicle's shortest route.",
+      "problem": "Plan which vehicles serve which locations so that every vehicle's work area stays compact, then route each vehicle.",
+      "whatIDid": [
+        "Built a CP-SAT model that minimises the largest vehicle radius across the network.",
+        "Solved a separate travelling-salesman model for each vehicle's round trip."
+      ],
+      "stack": ["Python", "OR-Tools CP-SAT", "pandas"],
+      "result": "The optimal maximum radius is 238 km, set by a Galway truck that has to reach Dundalk.",
+      "github": "https://github.com/Manavsharma19/Vehicle-Routing-Problem"
+    },
+    {
+      "id": "heuristics-search-algorithms",
+      "label": "MSc",
+      "title": "Stochastic Local Search for SAT",
+      "year": 2025,
+      "genres": ["optimisation"],
+      "poster": "assets/posters/sat.png",
+      "summary": "Six local-search heuristics for hard random 3-SAT, including GWSAT, HSAT and WalkSAT, plus parameter studies and run-length distributions.",
+      "problem": "Find satisfying assignments for hard random 3-SAT formulas (150 variables, 645 clauses) as reliably and quickly as possible.",
+      "whatIDid": [
+        "Implemented hsatTabu, grimesWsat and grimesHsat alongside GWSAT, HSAT and WalkSAT.",
+        "Studied restarts, walk probability and tabu length over 100 runs per configuration.",
+        "Compared the run-length distributions of GWSAT and WalkSAT."
+      ],
+      "stack": ["Python", "NumPy", "Matplotlib"],
+      "result": "hsatTabu solved 98 of 100 runs with the fewest flips and the shortest time. Many short restarts beat a few long ones every time.",
+      "github": "https://github.com/Manavsharma19/Heuristics-Search-Algorithms"
+    },
+    {
+      "id": "genetic-algorithm-tsp",
+      "label": "MSc",
+      "title": "Genetic Algorithm for the TSP",
+      "year": 2025,
+      "genres": ["optimisation"],
+      "poster": "assets/posters/ga-tsp.png",
+      "summary": "A genetic algorithm for the Travelling Salesman Problem, with new crossover and mutation operators and experiments on every setting.",
+      "problem": "Find short tours through 100 and 300 cities, and measure how each genetic-algorithm setting affects tour quality and runtime.",
+      "whatIDid": [
+        "Implemented uniform crossover and inversion mutation.",
+        "Ran experiments on crossover, mutation, probabilities, elitism and population size."
+      ],
+      "stack": ["Python", "NumPy", "Matplotlib"],
+      "result": "Order crossover with inversion mutation was best, cutting tour length by 75.9% on 100 cities and 86.7% on 300 cities.",
+      "github": "https://github.com/Manavsharma19/Genetic-Algorithm-TSP"
+    },
+    {
+      "id": "sudoku-solver",
+      "label": "MSc",
+      "title": "Sudoku Solver from Scratch",
+      "year": 2026,
+      "genres": ["optimisation"],
+      "summary": "A constraint solver written in plain Python: variables with domains, an all-different propagator and backtracking with minimum-remaining-values branching.",
+      "problem": "Solve Sudoku puzzles without any solver library.",
+      "whatIDid": [
+        "Wrote domain-based variables and an all-different propagator that runs until nothing more changes.",
+        "Added backtracking search that branches on the cell with the fewest remaining values."
+      ],
+      "stack": ["Python"],
+      "result": "It solves the test puzzle, with every row, column and box containing 1–9 exactly once.",
+      "github": "https://github.com/Manavsharma19/Sudoku-Solver"
+    },
+    {
+      "id": "ai-agents-2d-game",
+      "label": "MSc",
+      "title": "AI Agents in a 2D Grid World",
+      "year": 2025,
+      "genres": ["agents", "optimisation"],
+      "summary": "Reflex, model-based and goal-based agents hunt for a crystal in the Crystal Cave, a grid world built for the project, with six search algorithms compared.",
+      "problem": "Compare how agent designs cope as a partially observable world grows, then frame the world as a search problem.",
+      "whatIDid": [
+        "Built the Crystal Cave environment with crystals, ropes, dragons and weak floors, plus percepts such as rumble and crack.",
+        "Implemented simple reflex, model-based and goal-based (BFS-planning) agents.",
+        "Benchmarked BFS, DFS, uniform cost, greedy best-first, A* and hill climbing."
+      ],
+      "stack": ["Python", "AIMA library"],
+      "result": "Only the goal-based agent won every trial on the 5×5 world, with an average score of 84.67.",
+      "github": "https://github.com/Manavsharma19/AI-Agents-2D-Game"
+    },
+    {
+      "id": "timetable-management-system",
+      "label": "Final year project",
+      "title": "Timetable Management System",
+      "year": 2024,
+      "genres": ["full-stack", "optimisation"],
+      "summary": "Automatic, conflict-free university timetabling with constraint solving behind a secure Spring Boot web app.",
+      "problem": "Building university timetables by hand is slow and error-prone, with room availability, staff preferences and student schedules all to respect.",
+      "whatIDid": [
+        "Built the backend architecture and REST APIs in Java and Spring Boot with PostgreSQL.",
+        "Used OptaPlanner-based constraint solving to generate conflict-free timetables.",
+        "Secured the app with Spring Security."
+      ],
+      "stack": ["Java", "Spring Boot", "OptaPlanner", "PostgreSQL", "Spring Security"],
+      "result": "Recognised by CyberSkills–MTU for its practical value.",
+      "github": "https://github.com/Manavsharma19/Timetable-Management-System"
+    },
+    {
+      "id": "microservices-application",
+      "label": "BSc",
+      "title": "Book Analysis Microservices",
+      "genres": ["full-stack", "systems"],
+      "summary": "Four microservices that read a book, analyse its text, store the results and show them on a site.",
+      "problem": "Split a text-analysis app into independent services that communicate efficiently.",
+      "whatIDid": [
+        "Built four Python microservices connected with gRPC.",
+        "Stored results in Redis, served them with Flask, and containerised everything with Docker and Docker Compose."
+      ],
+      "stack": ["Python", "gRPC", "Docker", "Docker Compose", "Redis", "Flask"],
+      "github": "https://github.com/Manavsharma19/Microservices-Application"
+    },
+    {
+      "id": "cyberskills-app",
+      "label": "BSc",
+      "title": "CyberSkills Module Enrolment Dashboard",
+      "genres": ["full-stack"],
+      "summary": "A dashboard where students browse and enrol in CyberSkills modules, backed by RESTful services.",
+      "problem": "Let students view available modules, enrol and manage their schedules in one place.",
+      "whatIDid": [
+        "Built RESTful services for students and courses in Java and Spring Boot with PostgreSQL.",
+        "Secured access with Keycloak and built the front end with JavaScript and Webpack."
+      ],
+      "stack": ["Java", "Spring Boot", "PostgreSQL", "Keycloak", "JavaScript", "Webpack"],
+      "github": "https://github.com/Manavsharma19/Cyberskills-App"
+    },
+    {
+      "id": "rental-agency-web-app",
+      "label": "BSc",
+      "title": "Student Rental Agency Service",
+      "genres": ["full-stack"],
+      "summary": "A REST and GraphQL service for an agency renting properties to students, with role-based security.",
+      "problem": "Track properties, tenants and users, keep tenants within each property's capacity, and calculate rental income.",
+      "whatIDid": [
+        "Built full CRUD over REST and GraphQL with Spring Boot, Spring Data JPA and an H2 database.",
+        "Added Spring Security roles for office staff and managers, AOP logging and endpoint unit tests."
+      ],
+      "stack": ["Java", "Spring Boot", "Spring GraphQL", "Spring Security", "JPA", "H2"],
+      "github": "https://github.com/Manavsharma19/Rental-Agency-Web-App"
+    },
+    {
+      "id": "artwork-management",
+      "label": "BSc",
+      "title": "Artwork Management Service",
+      "genres": ["full-stack"],
+      "summary": "A REST and GraphQL web service for managing artists, artworks and employees.",
+      "problem": "Manage artists, their works and employee data with secure, role-based access.",
+      "whatIDid": [
+        "Built CRUD endpoints over REST and GraphQL with Spring Boot, JPA and an H2 database.",
+        "Added role-based security, AOP logging and MockMvc unit tests."
+      ],
+      "stack": ["Java", "Spring Boot", "GraphQL", "JPA", "H2", "Maven"],
+      "github": "https://github.com/Manavsharma19/ArtWork-Management"
+    },
+    {
+      "id": "authentication-app",
+      "label": "BSc",
+      "title": "Django + Firebase Authentication",
+      "genres": ["full-stack"],
+      "summary": "A Django web app that uses Firebase for sign-in and registration and shows client data from Firebase.",
+      "problem": "Add secure user authentication to a Django app without building it from scratch.",
+      "whatIDid": [
+        "Integrated Firebase authentication with Django, using SQLite for local sessions and HTML templates for the front end."
+      ],
+      "stack": ["Python", "Django", "Firebase", "SQLite"],
+      "github": "https://github.com/Manavsharma19/Authentication-App"
+    },
+    {
+      "id": "expengo-web-app",
+      "label": "Practice project",
+      "title": "Expengo",
+      "genres": ["full-stack"],
+      "summary": "A React app with sign-up, login and protected pages, storing users in MySQL.",
+      "problem": "Practise authentication flows and protected routes in React.",
+      "whatIDid": [
+        "Built sign-up, login and a protected home page with React Router and context-based user state, backed by MySQL."
+      ],
+      "stack": ["React", "React Router", "MySQL"],
+      "github": "https://github.com/Manavsharma19/Expengo-web-app"
+    },
+    {
+      "id": "sensor-based-mobile-app",
+      "label": "BSc",
+      "title": "SOS Safety App",
+      "genres": ["mobile"],
+      "summary": "An Android app that tracks the user's location and can trigger an emergency SOS call.",
+      "problem": "Give users a quick way to call for help, with their location, in an emergency.",
+      "whatIDid": [
+        "Built the app in Android Studio with location sensors and background services.",
+        "Used RecyclerView, fragments, TabLayout and ViewPager with Material Design, plus a MySQL database and a rating and review feature."
+      ],
+      "stack": ["Java", "Android", "MySQL", "Material Design"],
+      "github": "https://github.com/Manavsharma19/Sensor-based-Mobile-App"
+    },
+    {
+      "id": "ftt-mobile-app",
+      "label": "BSc team project",
+      "title": "Financial Tech Trading App",
+      "genres": ["mobile"],
+      "summary": "The Android app for a team trading project: Firebase accounts, Google sign-in and live lists of stocks and cryptocurrencies.",
+      "problem": "Let users register, log in and manage their trading activity on the go.",
+      "whatIDid": [
+        "Built the mobile app in Java and XML with Firebase for real-time data.",
+        "Added Google sign-in, a RecyclerView of stocks and cryptocurrencies, in-app support calls and ratings."
+      ],
+      "stack": ["Java", "Android", "Firebase", "XML"],
+      "github": "https://github.com/Manavsharma19/FTT-Mobile-app"
+    },
+    {
+      "id": "xv6-operating-system",
+      "label": "BSc",
+      "title": "xv6 Kernel Extensions",
+      "genres": ["systems"],
+      "summary": "Custom system calls, a syscall tracer and user-space utilities for the xv6 teaching operating system.",
+      "problem": "Extend an operating-system kernel and see how system calls and interrupts work underneath.",
+      "whatIDid": [
+        "Implemented a trace system call for per-process system-call logging.",
+        "Wrote user programs such as head and find, and worked with the IDT, APICs and process control blocks.",
+        "Traced system calls on Linux with strace and bcc."
+      ],
+      "stack": ["C", "xv6", "strace", "bcc"],
+      "github": "https://github.com/Manavsharma19/xv6-Operating-System"
+    },
+    {
+      "id": "embedded-software-security-analysis",
+      "label": "BSc",
+      "title": "Embedded Software Security Analysis",
+      "genres": ["systems"],
+      "summary": "Reverse-engineered firmware, exploited buffer overflows and evaluated defences such as canaries, ASLR and NX.",
+      "problem": "Find, exploit and fix vulnerabilities in embedded firmware and C programs.",
+      "whatIDid": [
+        "Reverse-engineered firmware images to extract cryptographic keys and login credentials.",
+        "Exploited buffer overflows, proposed secure-coding fixes and evaluated stack canaries, ASLR and NX-bit protection."
+      ],
+      "stack": ["C", "Bash", "Binwalk", "Firmwalker", "GDB"],
+      "github": "https://github.com/Manavsharma19/Embedded-Software-Security-Analysis"
+    },
+    {
+      "id": "pcb-and-advanced-software-design",
+      "label": "BSc",
+      "title": "STM32 PCB and Embedded Software",
+      "genres": ["systems"],
+      "summary": "An STM32 PCB designed in KiCad, plus an interpreter that generates ARM assembly and SD-card file commands.",
+      "problem": "Combine hardware design with low-level software for an embedded system.",
+      "whatIDid": [
+        "Designed an STM32-based PCB in KiCad, from schematic to Gerber files.",
+        "Extended a Java C-AST interpreter to generate ARM assembly for if, while and for.",
+        "Wrote ls, cat, mv and copy commands for an SD card in QEMU, and researched double buffering and GBA emulator design."
+      ],
+      "stack": ["C", "Java", "KiCad", "ARM assembly", "QEMU"],
+      "github": "https://github.com/Manavsharma19/PCB-and-Advanced-Software-Design"
+    },
+    {
+      "id": "versatilepb-board-game-enhancement",
+      "label": "BSc",
+      "title": "ARM Board Game Enhancement",
+      "genres": ["systems"],
+      "summary": "Keyboard-controlled movement, collision detection and sprite updates for a game on an emulated ARM board.",
+      "problem": "Add real-time controls and gameplay to a basic game on the ARM versatilepb board.",
+      "whatIDid": [
+        "Added interrupt-driven keyboard control of the defender within screen boundaries.",
+        "Implemented projectile collision detection and real-time sprite updates."
+      ],
+      "stack": ["C", "ARM", "QEMU"],
+      "github": "https://github.com/Manavsharma19/Versatilepb-Board-Game-Enhancement"
+    },
+    {
+      "id": "embedded-systems-engineering",
+      "label": "BSc",
+      "title": "Embedded Systems Engineering",
+      "genres": ["systems"],
+      "summary": "Finite state machines, a traffic-light controller cross-compiled for an ARM SoC, and an analysis of the PL011 UART in QEMU.",
+      "problem": "Model and run embedded controllers, and understand how emulated hardware peripherals work.",
+      "whatIDid": [
+        "Built a traffic-light finite state machine driven by keyboard input, then cross-compiled it for an ARM SoC in QEMU.",
+        "Analysed QEMU's PL011 UART implementation, including FIFOs and interrupts, and wrote an identifier-extraction tool in C."
+      ],
+      "stack": ["C", "GCC", "QEMU", "ARM"],
+      "github": "https://github.com/Manavsharma19/Embedded-Systems-Engineering"
+    },
+    {
+      "id": "python-sockets-hr-system",
+      "label": "BSc",
+      "title": "Socket-Based HR System",
+      "genres": ["systems"],
+      "summary": "A multi-client HR query server over Python sockets, with activity logging through RabbitMQ.",
+      "problem": "Let staff query employee salary and leave details remotely and safely.",
+      "whatIDid": [
+        "Built a socket server that handles multiple clients, with input validation and error handling.",
+        "Logged activity through RabbitMQ for traceability."
+      ],
+      "stack": ["Python", "Sockets", "RabbitMQ"],
+      "github": "https://github.com/Manavsharma19/Python-Sockets-HR-System"
+    },
+    {
+      "id": "homepage-cyberskills",
+      "label": "Work",
+      "title": "CyberSkills Homepage",
+      "genres": ["web-design"],
+      "summary": "12 web pages I developed that were used as the homepage of the CyberSkills website.",
+      "problem": "Build the homepage pages for the CyberSkills website.",
+      "whatIDid": ["Developed 12 individual pages used on cyberskills.ie."],
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "github": "https://github.com/Manavsharma19/HomePage-Cyberskills"
+    },
+    {
+      "id": "xcelstudio-website",
+      "label": "Practice project",
+      "title": "XcelStudio Website Redesign",
+      "genres": ["web-design"],
+      "summary": "A compact three-page rebuild of a WordPress studio site, with a filterable portfolio.",
+      "problem": "Make a sprawling WordPress site more compact, responsive and easy to navigate.",
+      "whatIDid": [
+        "Rebuilt the site in three pages with section navigation.",
+        "Added a portfolio filter with JavaScript libraries and Bootstrap."
+      ],
+      "stack": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+      "github": "https://github.com/Manavsharma19/Website-Development---XcelStudio"
+    },
+    {
+      "id": "figma-prototypes",
+      "label": "Design",
+      "title": "Crypto & Stock App Prototype",
+      "genres": ["web-design", "mobile"],
+      "summary": "A Figma prototype for a crypto and stock trading app, later used in development.",
+      "problem": "Design the app's screens and flow before development.",
+      "whatIDid": ["Designed the mobile app prototype in Figma."],
+      "stack": ["Figma"],
+      "github": "https://github.com/Manavsharma19/Figma-Prototypes"
+    },
+    {
+      "id": "rock-paper-scissors",
+      "label": "Practice project",
+      "title": "Rock, Paper, Scissors",
+      "genres": ["web-design"],
+      "summary": "A web game with sign-up and login where you play the computer to 10 points.",
+      "problem": "Practise front-end interactivity and simple user accounts.",
+      "whatIDid": ["Built the game interface, scoring and visual round results, with sign-up and login."],
+      "stack": ["HTML5", "CSS3", "JavaScript", "jQuery", "Ajax", "React", "Bootstrap"],
+      "github": "https://github.com/Manavsharma19/-Rock-Paper-Scissors"
+    },
+    {
+      "id": "user-form-web-app",
+      "label": "Practice project",
+      "title": "Multi-Step User Form",
+      "genres": ["web-design"],
+      "summary": "A multi-page form in React and Redux with validation, a review screen and a success page.",
+      "problem": "Practise multi-step forms and state management.",
+      "whatIDid": ["Built a validated, multi-step form with Redux state, a confirmation screen and a responsive layout."],
+      "stack": ["React", "Redux"],
+      "github": "https://github.com/Manavsharma19/User-Form-web-app"
+    },
+    {
+      "id": "client-side-web-dev",
+      "label": "Practice project",
+      "title": "Responsive Multi-Page Website",
+      "genres": ["web-design"],
+      "summary": "A responsive site with landing, contact, resources and location pages.",
+      "problem": "Practise core client-side layout and responsive design.",
+      "whatIDid": ["Built the pages with responsive layouts and interactive elements using CSS and Bootstrap."],
+      "stack": ["HTML", "CSS", "Bootstrap", "JavaScript"],
+      "github": "https://github.com/Manavsharma19/Client-Side-web.-dev."
+    },
+    {
+      "id": "stay-bnb-website",
+      "label": "Practice project",
+      "title": "Stay-bnb",
+      "genres": ["web-design"],
+      "summary": "A static holiday-rental website, built to practise HTML and CSS.",
+      "problem": "Practise HTML and CSS layout on a realistic page design.",
+      "whatIDid": ["Built a static rental-listing website in HTML and CSS."],
+      "stack": ["HTML", "CSS"],
+      "github": "https://github.com/Manavsharma19/Stay-bnb-Website"
+    },
+    {
+      "id": "student-database",
+      "label": "Practice project",
+      "title": "Student Database",
+      "genres": ["web-design"],
+      "summary": "A JavaFX app that adds, updates, deletes and lists student records in MySQL through JDBC.",
+      "problem": "Practise database CRUD from a desktop Java app.",
+      "whatIDid": ["Built CRUD operations on a MySQL database with JDBC and a JavaFX interface."],
+      "stack": ["Java", "JavaFX", "JDBC", "MySQL"],
+      "github": "https://github.com/Manavsharma19/Student-Database"
+    },
+    {
+      "id": "simple-blog-creation-website",
+      "label": "Practice project",
+      "title": "Simple Blog Platform",
+      "genres": ["web-design"],
+      "summary": "Server-side blog creation, editing and deletion with Node.js and MongoDB.",
+      "problem": "Practise server-side CRUD with a document database.",
+      "whatIDid": ["Built the backend to create, update and delete blog posts with Node.js and MongoDB."],
+      "stack": ["Node.js", "MongoDB"],
+      "github": "https://github.com/Manavsharma19/Simple-Blog-Creation-Website"
+    }
+  ]
+}
