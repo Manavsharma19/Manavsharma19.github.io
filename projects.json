@@ -23,6 +23,7 @@
       "whatIDid": [
         "Built the LLM triage step: prompts that return a Manchester Triage level (1–5), the required specialty, the chief complaint and an English translation when symptoms are written in Irish.",
         "Built a RAG pipeline over a custom clinical and organisational corpus to reduce hallucinations in the agentic chatbot, and fine-tuned models on the CloudCix platform.",
+        "After the hackathon, added a tested retrieval step to the repository: BM25 ranks triage reference notes against the patient's symptoms and adds the best matches to the triage prompt.",
         "Built the frontend screens: the patient intake chat, the patient and nurse views, and the admin dashboard with live bed tracking.",
         "Integrated the LLM, the FastAPI backend and the OR-Tools optimiser, and took the project from concept to a working demo with a cross-functional team."
       ],
