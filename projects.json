@@ -34,7 +34,7 @@
         { "value": "5", "label": "Cork hospitals optimised" },
         { "value": "1–5", "label": "Manchester Triage levels" }
       ],
-      "github": "https://github.com/Manavsharma19/HSE-Multi-Agent-Manager"
+      "github": "https://github.com/Manavsharma19/HSE-Multi-AI-Agents-Manager"
     },
     {
       "id": "lightning-aco-routing",
