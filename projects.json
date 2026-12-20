@@ -9,6 +9,7 @@
     { "id": "systems", "name": "Systems & Security" },
     { "id": "web-design", "name": "Web & Design" }
   ],
+  "topPicks": ["llm-evaluation-across-cultures", "irish-english-speech-translation", "lightning-aco-routing"],
   "projects": [
     {
       "id": "hse-multi-agent-manager",

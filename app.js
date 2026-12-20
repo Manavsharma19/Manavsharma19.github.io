@@ -165,7 +165,7 @@ function Row({ genre, projects, onOpen }) {
   return html`
     <section className="row" aria-labelledby=${`row-${genre.id}`}>
       <h3 id=${`row-${genre.id}`} className="row-title">
-        <span className="dot" style=${{ background: GENRE_HUES[genre.id] }}></span>${genre.name}
+        <span className="dot" style=${{ background: GENRE_HUES[genre.id] ?? "var(--accent)" }}></span>${genre.name}
         <span className="row-count">${projects.length}</span>
       </h3>
       <div className="row-wrap">
@@ -180,11 +180,17 @@ function Row({ genre, projects, onOpen }) {
 
 function Projects({ data, onOpen }) {
   const [tab, setTab] = useState("all");
+  const picks = data.topPicks ?? [];
   const byGenre = useMemo(() => {
-    const map = {};
-    data.genres.forEach((g) => { map[g.id] = data.projects.filter((p) => p.genres.includes(g.id)); });
+    // Top picks lead every row and grid, in the order listed in projects.json
+    const rank = (p) => (picks.includes(p.id) ? picks.indexOf(p.id) : picks.length);
+    const ordered = data.projects.map((p, i) => [p, i])
+      .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p);
+    const map = { "top-picks": picks.map((id) => data.projects.find((p) => p.id === id)).filter(Boolean) };
+    data.genres.forEach((g) => { map[g.id] = ordered.filter((p) => p.genres.includes(g.id)); });
     return map;
   }, [data]);
+  const topRow = { id: "top-picks", name: "Top picks" };
   const active = data.genres.find((g) => g.id === tab);
 
   return html`
@@ -201,7 +207,7 @@ function Projects({ data, onOpen }) {
       </div>
       <div className="tab-panel" role="tabpanel" aria-label=${active ? active.name : "All projects"}>
         ${tab === "all"
-          ? data.genres.map((g) => html`<${Row} key=${g.id} genre=${g} projects=${byGenre[g.id]} onOpen=${onOpen} />`)
+          ? [...(byGenre["top-picks"].length ? [topRow] : []), ...data.genres].map((g) => html`<${Row} key=${g.id} genre=${g} projects=${byGenre[g.id]} onOpen=${onOpen} />`)
           : html`
             <div className="grid">
               ${byGenre[tab].map((p) => html`<${Card} key=${p.id} project=${p} onOpen=${onOpen} />`)}
