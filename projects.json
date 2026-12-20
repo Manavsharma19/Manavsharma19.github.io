@@ -1,7 +1,7 @@
 {
   "genres": [
     { "id": "ai-ml", "name": "AI & Machine Learning" },
-    { "id": "nlp", "name": "NLP" },
+    { "id": "nlp", "name": "LLM" },
     { "id": "optimisation", "name": "Optimisation & Search" },
     { "id": "agents", "name": "Agents" },
     { "id": "full-stack", "name": "Full-Stack" },
