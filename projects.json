@@ -53,7 +53,7 @@
       ],
       "stack": ["Python", "NetworkX", "NumPy", "SciPy", "pandas", "Matplotlib"],
       "result": "ACO improved payment success by 13.9–17.3 percentage points over the Dijkstra baselines (ANOVA F = 40.42, p < 0.000001). ACO-GA with multi-path splitting reached 83.0% on medium payments and 38.5% on large ones.",
-      "github": "https://github.com/Manavsharma19/Lightning-Network-ACO-Routing"
+      "github": "https://github.com/Manavsharma19/Metaheuristics-Optimisation-in-Bitcoin-Lightning-Network-ACO-Routing"
     },
     {
       "id": "computer-vision-deep-learning",
