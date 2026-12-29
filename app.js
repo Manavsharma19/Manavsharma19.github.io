@@ -334,6 +334,33 @@ function About() {
     </section>`;
 }
 
+// ---------- Visitor stats ----------
+// Sends an event to GoatCounter (loaded in index.html). If its script hasn't
+// loaded yet, retry briefly; if it's blocked (e.g. an ad blocker), do nothing.
+function track(path, title, tries = 10) {
+  const gc = window.goatcounter;
+  if (gc && typeof gc.count === "function") {
+    gc.count({ path, title, event: true });
+  } else if (tries > 0) {
+    setTimeout(() => track(path, title, tries - 1), 500);
+  }
+}
+
+// Name an outbound link click: GitHub repo or profile, LinkedIn, or the CV.
+function linkEvent(href) {
+  let url;
+  try { url = new URL(href, window.location.href); } catch { return null; }
+  if (url.pathname.toLowerCase().endsWith(".pdf")) return ["download/cv", "CV download"];
+  if (url.hostname.endsWith("linkedin.com")) return ["click/linkedin", "LinkedIn"];
+  if (url.hostname === "github.com") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    return parts.length >= 2
+      ? [`click/github/${parts[1]}`, `GitHub: ${parts[1]}`]
+      : ["click/github/profile", "GitHub profile"];
+  }
+  return null;
+}
+
 // ---------- App ----------
 const projectIdFromHash = () => {
   const m = window.location.hash.match(/^#project\/(.+)$/);
@@ -358,6 +385,24 @@ function App() {
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
+  // Stats: count every opened project (a card click or a shared #project link).
+  useEffect(() => {
+    if (!data || !openId) return;
+    const p = data.projects.find((x) => x.id === openId);
+    if (p) track(`project/${p.id}`, `Opened: ${p.title}`);
+  }, [data, openId]);
+
+  // Stats: count clicks on GitHub, LinkedIn and CV links anywhere on the page.
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      const ev = a && linkEvent(a.getAttribute("href"));
+      if (ev) track(ev[0], ev[1]);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   const open = useCallback((id) => { window.location.hash = `project/${encodeURIComponent(id)}`; }, []);
   const close = useCallback(() => {
     history.pushState("", document.title, window.location.pathname + window.location.search);
